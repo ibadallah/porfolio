@@ -23,8 +23,24 @@ PROJETS = {
 }
 
 def home(request):
+    html = f"""
+            <nav>
+                <a href="/">Accueil</a> |
+                <a href="projets/liste/">Mes projets</a> |
+                <a href="competence/">Mes compétences </a> |
+                <a href="contact/">Contact</a> |
+            </nav>
+            <section>
+                <h1>A propos de moi </h1>
+                <p>
+                    Lorem ipsum dolor sit, amet consectetur adipisicing elit. Officia ipsam voluptate quasi ab nobis d
+                    oloribus vitae, eligendi enim facere porro sint 
+                    blanditiis dolor dignissimos nam ducimus perferendis? Enim, ipsum rerum!
+                </p>
+            </section>
+        """
 
-    return HttpResponse("<h1>Page d'acceuil </h1>")
+    return HttpResponse(html)
 
 
 def projet_list(request):
@@ -33,7 +49,7 @@ def projet_list(request):
     projet_html = ''
 
     for id, pr in PROJETS.items():
-        projet_html += f"""
+        projet_html = f"""
                     <tr>
                         <td style='padding:2px'>{id}</td>
                         <td style='padding:2px'>{pr['nom']} </td>
@@ -46,6 +62,7 @@ def projet_list(request):
         """
 
     html = f"""
+            <a href='/'><--- Retour à l'accueil</a>
             <h1>Mes projets </h1>
 
             <table>
@@ -72,6 +89,7 @@ def projet_detail(request, projet_id):
 
     if projet:
         html = f"""
+                <a href='/'><--- Retour à l'accueil</a>
                 <h1> Projet #{projet_id} </h1>
                 <h2> {projet['nom']} </h2>
                 <hr>
@@ -81,6 +99,7 @@ def projet_detail(request, projet_id):
         html = f"""
                 
                 <p> Article  {projet_id} non trouvé !  </p>
+                <a href='/'><--- Retour à l'accueil</a>
                 """
     return HttpResponse(html)
 
@@ -88,6 +107,7 @@ def projet_detail(request, projet_id):
 def competence(request):
 
     html = f"""
+    <a href='/'><--- Retour à l'accueil</a>
         <h1> Mes competences </h1>
         <hr>
         <ul>
@@ -102,6 +122,7 @@ def competence(request):
 def contact(request):
     
     html =f"""
+        <a href='/'><--- Retour à l'accueil</a>
             <form  method="get">
                 <input type="email" name="email" placeholder="votre adresse email"> <br>
                 <textarea name="message" placeholder="le message"></textarea> <br>
