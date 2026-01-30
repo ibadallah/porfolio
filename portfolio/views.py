@@ -97,3 +97,29 @@ def competence(request):
         </ul>
 """
     return HttpResponse(html)
+
+
+def contact(request):
+    
+    html =f"""
+            <form  method="get">
+                <input type="email" name="email" placeholder="votre adresse email"> <br>
+                <textarea name="message" placeholder="le message"></textarea> <br>
+              
+                <button type="submit">Envoyer</button>
+            </form>
+        """  
+    email = request.GET.get('email', '')
+
+    if request.method == "GET" and 'email' in request.GET:
+        print("dans la soumission get ........... ")
+        
+        message = request.GET.get('message', '')
+        print("Dans la get request avec email ")
+        html =f"""
+            <h1> Message </h1>
+            <p>Email : {email}</p>
+            <p>Message : {message}</p>
+        """
+    
+    return HttpResponse(html)
