@@ -64,3 +64,22 @@ def projet_list(request):
             </table>
         """
     return HttpResponse(html)
+
+
+def projet_detail(request, projet_id):
+
+    projet = PROJETS.get(projet_id)
+
+    if projet:
+        html = f"""
+                <h1> Projet #{projet_id} </h1>
+                <h2> {projet['nom']} </h2>
+                <hr>
+                <p> {projet['description']} </p>
+                """
+    else:
+        html = f"""
+                
+                <p> Article  {projet_id} non trouvé !  </p>
+                """
+    return HttpResponse(html)
