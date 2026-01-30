@@ -83,3 +83,17 @@ def projet_detail(request, projet_id):
                 <p> Article  {projet_id} non trouvé !  </p>
                 """
     return HttpResponse(html)
+
+
+def competence(request):
+
+    html = f"""
+        <h1> Mes competences </h1>
+        <hr>
+        <ul>
+            <li> Python </li>
+            <li> Django </li>
+            <li> Git </li>
+        </ul>
+"""
+    return HttpResponse(html)
